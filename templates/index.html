@@ -1,0 +1,21 @@
+{% from "bootstrap5/form.html" import render_form %}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <h1>My projects!</h1>
+    {% for post in all_posts %}
+    <div class="card mt-5 pt-4 bg-primary mb-3" style="max-width: 20rem;">
+                <div class="card-body">
+                    <a href="{{ post.url }}" class="card-text">Go to project</a>
+                  <p class="card-text">{{ post.text }}</p>
+                </div>
+              </div>
+    {% endfor %}
+    {% if form %}
+        {{ render_form(form) }}
+    {% else %}
+        <a href="{{ url_for('add') }}" class="btn btn-primary">Add Project</a>
+    {% endif %}
+</div>
+{% endblock %}
