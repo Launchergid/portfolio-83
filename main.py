@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for
 from flask_bootstrap import Bootstrap5
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import FlaskForm
@@ -55,7 +55,7 @@ def add():
         db.session.add(project)
         db.session.commit()
 
-        render_template("index.html")
+        return redirect (url_for("main_page"))
     return render_template("index.html", form=form, all_posts=posts)
 
 if __name__ == "__main__":
